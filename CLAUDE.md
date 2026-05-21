@@ -191,6 +191,7 @@ Part of the Claude Code skill family:
 - [Claude Banana](https://github.com/AgriciDaniel/banana-claude) -- standalone image gen (bundled as extension here)
 - [Claude Blog](https://github.com/AgriciDaniel/claude-blog) -- companion blog engine, consumes SEO findings
 - [AI Marketing Claude](https://github.com/zubair-trabzada/ai-marketing-claude) -- community marketing suite (copy, emails, ads, funnels, CRO)
+- [AI Sales Team Claude](https://github.com/zubair-trabzada/ai-sales-team-claude) -- community sales suite (outreach, proposals, objection handling, pipeline copy)
 
 ## Key Principles
 
