@@ -357,6 +357,9 @@ Claude SEO is part of a family of Claude Code skills that work together:
 3. `/blog write "target keyword"` to create SEO-optimized blog posts
 4. `/seo image-gen hero "blog topic"` to generate hero images (banana extension)
 5. `/seo geo https://example.com/blog/post` to optimize for AI citations
+6. `/sales prospect https://competitor.com` to qualify SEO-driven leads and generate outreach (AI Sales Team Claude)
+
+See [SEO → Sales Integration](docs/SALES-INTEGRATION.md) for the full end-to-end workflow.
 
 ## Documentation
 
@@ -364,6 +367,7 @@ Claude SEO is part of a family of Claude Code skills that work together:
 - [Commands Reference](docs/COMMANDS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [MCP Integration](docs/MCP-INTEGRATION.md)
+- [SEO → Sales Integration](docs/SALES-INTEGRATION.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 ## Community Contributors
