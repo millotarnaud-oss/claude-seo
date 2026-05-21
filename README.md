@@ -130,6 +130,7 @@ claude
 | `/seo firecrawl [command] <url>` | Full-site crawling and site mapping (extension) |
 | `/seo dataforseo [command]` | Live SEO data via DataForSEO (extension) |
 | `/seo image-gen [use-case] <desc>` | AI image generation for SEO assets (extension) |
+| `/seo sales [command] <url>` | Sales pipeline: prospect research, qualification, outreach (extension) |
 
 ### `/seo programmatic [url|plan]`
 **Programmatic SEO Analysis & Planning**
@@ -336,6 +337,37 @@ Full-site crawling and URL discovery using the [Firecrawl](https://www.firecrawl
 ```
 
 See [Firecrawl Extension](extensions/firecrawl/README.md) for full documentation.
+
+### AI Sales Team
+
+Prospect research, lead qualification (BANT/MEDDIC), cold outreach sequences, meeting
+preparation, and PDF pipeline reports. Powered by
+[AI Sales Team Claude](https://github.com/zubair-trabzada/ai-sales-team-claude).
+
+```bash
+# Install extension
+./extensions/ai-sales-team/install.sh
+```
+
+```bash
+# Example commands
+/seo sales prospect https://company.com
+/seo sales qualify https://company.com
+/seo sales contacts https://company.com
+/seo sales outreach "company.com — poor Core Web Vitals, missing schema"
+/seo sales report-pdf
+```
+
+**SEO context injection:** The bridge skill automatically passes recent SEO audit
+findings (CWV scores, schema gaps, content issues) to the sales agents as
+personalisation hooks for outreach.
+
+**Audit integration:** During `/seo audit` of B2B, SaaS, or Agency sites, the
+`seo-sales` agent surfaces ICP signals, competitor prospects, and outreach hooks
+automatically — no extra command needed.
+
+See [AI Sales Team Extension](extensions/ai-sales-team/README.md) and
+[SEO → Sales Integration](docs/SALES-INTEGRATION.md) for full documentation.
 
 ## Ecosystem
 

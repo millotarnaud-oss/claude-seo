@@ -62,6 +62,7 @@ claude-seo/
     seo-image-gen/              # AI image generation for SEO assets (extension mirror)
       SKILL.md
       references/                # Image gen reference files (7 files)
+    seo-sales/SKILL.md          # AI Sales Team bridge (extension mirror)
   agents/                          # 18 subagents (auto-discovered)
     seo-technical.md             # Crawlability, indexability, security
     seo-content.md               # E-E-A-T, readability, thin content
@@ -76,6 +77,7 @@ claude-seo/
     seo-backlinks.md             # Backlink profile analyst (Moz, Bing, CC, verify)
     seo-dataforseo.md            # DataForSEO data analyst
     seo-image-gen.md             # SEO image audit analyst
+    seo-sales.md                 # Sales intelligence analyst (B2B/SaaS/Agency audits)
     seo-cluster.md               # Semantic clustering analysis
     seo-sxo.md                   # Search experience optimization
     seo-drift.md                 # SEO drift monitoring
@@ -117,6 +119,7 @@ claude-seo/
     dataforseo/                  # DataForSEO MCP install scripts
     firecrawl/                   # Firecrawl MCP install scripts
     banana/                      # Banana MCP install scripts
+    ai-sales-team/               # AI Sales Team install scripts + bridge skill/agent
   docs/                            # Extended documentation
 ```
 
@@ -151,6 +154,7 @@ claude-seo/
 | `/seo firecrawl [command] <url>` | Full-site crawling and site mapping (extension) |
 | `/seo dataforseo [command]` | Live SEO data via DataForSEO MCP (extension) |
 | `/seo image-gen [use-case] <desc>` | AI image generation for SEO assets (extension) |
+| `/seo sales [command] [url]` | Sales pipeline: prospect research, qualification, outreach (extension) |
 
 ## Development Rules
 

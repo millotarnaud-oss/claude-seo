@@ -51,6 +51,7 @@ extension is also installable (see "Optional Extensions" below).
 | `/seo firecrawl [command] <url>` | Full-site crawling and site mapping (extension) |
 | `/seo dataforseo [command]` | Live SEO data via DataForSEO (extension) |
 | `/seo image-gen [use-case] <description>` | AI image generation for SEO assets (extension) |
+| `/seo sales [command] [url]` | Sales pipeline: prospect research, qualification, outreach (extension) |
 | `/seo flow [stage] [url\|topic]` | FLOW framework: evidence-led prompts for Find, Leverage, Optimize, Win, or Local stages |
 
 ## Orchestration Logic
@@ -67,7 +68,8 @@ When the user invokes `/seo audit`, delegate to subagents in parallel:
 9. If e-commerce detected, also spawn seo-ecommerce agent
 10. If drift baseline exists for this URL (`python scripts/drift_history.py <url>`), also spawn seo-drift agent
 11. Always include seo-sxo in full audits (search experience applies to all sites)
-12. Collect results and generate unified report with SEO Health Score (0-100)
+12. If B2B, SaaS, or Agency detected AND AI Sales Team extension installed (`~/.claude/skills/seo-sales/`), also spawn seo-sales agent
+13. Collect results and generate unified report with SEO Health Score (0-100)
 13. Create prioritized action plan (Critical -> High -> Medium -> Low)
 14. **Offer PDF report**: "Generate a professional PDF report? Use `/seo google report full`"
 
@@ -200,7 +202,8 @@ orchestrate itself, so it is not enumerated below.
 21. **seo-ecommerce** -- E-commerce SEO intelligence (contributed by Matej Marjanovic)
 22. **seo-dataforseo** -- Live SEO data via DataForSEO MCP (extension mirror)
 23. **seo-image-gen** -- AI image generation for SEO assets via Gemini (extension mirror)
-24. **seo-flow** -- FLOW framework integration (Find -> Leverage -> Optimize -> Win, 41 AI prompts, CC BY 4.0)
+24. **seo-sales** -- AI Sales Team bridge: prospect research, BANT/MEDDIC qualification, outreach (extension mirror)
+25. **seo-flow** -- FLOW framework integration (Find -> Leverage -> Optimize -> Win, 41 AI prompts, CC BY 4.0)
 
 ### Optional Extensions
 
@@ -210,6 +213,11 @@ installer to activate (see each extension's `install.sh`/`install.ps1`):
 - **seo-firecrawl** -- Full-site crawling and site mapping via Firecrawl MCP. Install
   via `extensions/firecrawl/install.sh` (Unix) or `extensions/firecrawl/install.ps1`
   (Windows). Once installed, invoke via `/seo firecrawl <command>`.
+
+- **seo-sales** -- AI Sales Team integration. Prospect research, BANT/MEDDIC lead
+  qualification, outreach generation, and pipeline reports. Install via
+  `extensions/ai-sales-team/install.sh`. Invoke directly via `/seo sales <command>`
+  or automatically during audits of B2B/SaaS/Agency sites.
 
 ## Subagents
 
@@ -232,6 +240,7 @@ For parallel analysis during audits:
 - `seo-flow` -- FLOW framework prompts (conditional: spawned for content strategy workflows)
 - `seo-dataforseo` -- Live SERP, keyword, backlink, local SEO data (extension, optional)
 - `seo-image-gen` -- SEO image audit and generation plan (extension, optional)
+- `seo-sales` -- Sales intelligence brief from SEO signals (extension, conditional: B2B/SaaS/Agency detected)
 
 ## Error Handling
 
